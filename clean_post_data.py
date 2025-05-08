@@ -7,7 +7,7 @@ df = pd.read_csv('results_COVID-19.csv')
 # Nettoyer le texte des posts
 df['text'] = df['text'].str.replace('\n', ' ').str.replace('\r', ' ').str.strip()
 
-# Supprimer les colonnes inutiles, mais garder l'auteur
+# Supprimer les colonnes inutiles
 columns_to_drop = ['replyCount', 'repostCount', 'quoteCount', 'author_avatar', 'cid', 'author_displayName', 'likeCount', 'indexedAt']  
 df = df.drop(columns=columns_to_drop)
 
