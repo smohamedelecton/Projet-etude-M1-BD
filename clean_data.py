@@ -24,7 +24,7 @@ df_combined.drop(['title'], axis=1, inplace=True)
 df_combined.dropna(inplace=True)
 df_combined.drop_duplicates(inplace=True)
 
-# Réinitialiser les index
+# Réinitialiser les index pour les remettres en ordre après le nettoyage
 df_combined.reset_index(drop=True, inplace=True)
 
 # Enregistrer le DataFrame combiné dans un nouveau fichier CSV
