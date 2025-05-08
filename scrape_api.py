@@ -8,16 +8,15 @@ DetectorFactory.seed = 0  # pour des résultats reproductibles
 
 def is_english(text):
     """
-    Retourne True si langdetect identifie 'text' comme du français.
+    Retourne True si langdetect identifie 'text' comme de l'anglais.
     """
     try:
         return detect(text) == 'en'
     except:
-        # En cas de texte trop court ou autre erreur de détection,
-        # on considère que ce n'est pas du français
+        # En cas de texte trop court ou autre erreur de détection, on considère que ce n'est pas de l'anglais
         return False
 
-# --- Step 1: Log in and obtain a JWT token ---
+# Log in and obtain a JWT token 
 def login(username, password):
     login_url = "https://bsky.social/xrpc/com.atproto.server.createSession"
     payload = {
@@ -51,8 +50,7 @@ def search_english_posts(jwt, keyword, desired_count=50):
     
     while len(all_english_posts) < desired_count:
         # On récupère plus large (p. ex. 100) à chaque requête 
-        # pour maximiser nos chances de trouver 50 FR rapidement
-        # (50 c’est possible aussi, mais on peut prendre un peu plus).
+        # pour maximiser nos chances de trouver 50 ou plus EN rapidement
         params = {
             "q": keyword,
             "limit": 100,   # nombre de posts par page
@@ -83,8 +81,6 @@ def search_english_posts(jwt, keyword, desired_count=50):
                     break
         
         # Vérifier s’il y a un curseur pour la page suivante
-        # (on l’observe souvent sous data.get("cursor"), 
-        #  mais vérifiez la structure de la réponse JSON si besoin)
         cursor = data.get("cursor")
         if not cursor:
             # plus de pages à explorer
@@ -93,7 +89,7 @@ def search_english_posts(jwt, keyword, desired_count=50):
     print(f"Found {len(all_english_posts)} English posts (for the keyword '{keyword}').")
     return all_english_posts[:desired_count]
 
-# --- Retrieve repost interactions for a post ---
+# Récupérer les reposts pour un poste
 def get_reposted_by(uri, jwt):
     url = "https://bsky.social/xrpc/app.bsky.feed.getRepostedBy"
     params = {"uri": uri}
@@ -105,7 +101,7 @@ def get_reposted_by(uri, jwt):
     data = response.json()
     return data.get("actors", [])
 
-# --- Retrieve like interactions for a post ---
+# Récupérer les likes pour un poste
 def get_likes(uri, jwt):
     url = "https://bsky.social/xrpc/app.bsky.feed.getLikes"
     params = {"uri": uri}
@@ -117,31 +113,30 @@ def get_likes(uri, jwt):
     data = response.json()
     return data.get("actors", [])
 
-# --- Main script ---
+# Main script 
 def main():
     # Mot-clé défini en dur
     KEYWORD = "COVID-19"  # <--- Modifiez ici le mot que vous voulez chercher
-    DESIRED_COUNT = 50    # <--- Nombre de publications en français souhaité
+    DESIRED_COUNT = 50    # <--- Nombre de publications en anglais souhaité
 
     parser = argparse.ArgumentParser(
-        description="Recherche des posts BlueSky en français pour un mot-clé fixe."
+        description="Recherche des posts BlueSky en anglais pour un mot-clé fixe."
     )
-    # On rend le mot de passe et le username paramétrables, si vous voulez en dur, 
-    # supprimez l'argument parser et mettez des valeurs fixes.
+    # On rend le mot de passe et le username paramétrables
     parser.add_argument("--username", default="studentuser.bsky.social", help="BlueSky username (sans '@')")
     parser.add_argument("--password", default="123456", help="BlueSky password")
     args = parser.parse_args()
     
-    # 1) Connexion : récupération du JWT
+    # Connexion : récupération du JWT
     jwt = login(args.username, args.password)
     
-    # 2) Recherche des posts en français (via pagination)
+    # Recherche des posts en anglais (via pagination)
     posts = search_english_posts(jwt, KEYWORD, DESIRED_COUNT)
     if not posts:
         print(f"Aucun post en anglais trouvé pour '{KEYWORD}'")
         sys.exit(0)
     
-    # 3) Sauvegarde des posts dans un CSV
+    # Sauvegarde des posts dans un CSV
     posts_csv = f"results_{KEYWORD}.csv"
     post_fieldnames = [
         "uri",
@@ -189,7 +184,7 @@ def main():
     
     print(f"{len(posts)} posts enregistrés dans {posts_csv}.")
     
-    # 4) Récupération & sauvegarde des reposts et likes pour chaque post
+    # Récupération & sauvegarde des reposts et likes pour chaque post
     reposts_csv = f"reposts_{KEYWORD}.csv"
     likes_csv = f"likes_{KEYWORD}.csv"
     
@@ -210,7 +205,7 @@ def main():
             if not post_uri:
                 continue
             
-            # --- Reposts ---
+            # Reposts 
             reposts = get_reposted_by(post_uri, jwt)
             for actor in reposts:
                 rep_row = {
@@ -221,7 +216,7 @@ def main():
                 }
                 rep_writer.writerow(rep_row)
             
-            # --- Likes ---
+            # Likes 
             likers = get_likes(post_uri, jwt)
             for actor in likers:
                 like_row = {
