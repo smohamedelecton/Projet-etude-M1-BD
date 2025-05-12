@@ -4,7 +4,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, relationship
 
 # Connexion à PostgreSQL
-engine = create_engine("postgresql://postgres:28sUp11ViN25cI01@localhost:5432/Posts_Thumalien")
+engine = create_engine("postgresql://postgres:password@localhost:port/database_name")
 Base = declarative_base()
 
 # Table Author
