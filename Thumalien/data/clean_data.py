@@ -90,6 +90,3 @@ df_covid.to_csv("covid_filtered_cleaned_tweets.csv", index=False)
 
 # Afficher le résultat
 print(f"Nombre de tweets liés au COVID-19 : {len(df_covid)}")
-
-
-
