@@ -42,6 +42,28 @@ y_proba = model.predict_proba(X_test)[:, 1]
 fpr, tpr, _ = roc_curve(y_test, y_proba)
 roc_auc = auc(fpr, tpr)
 
+# Calcul et ajout du score de fiabilité (%)
+
+# Recharger tous les tweets 
+df_all = pd.read_csv("covid_filtered_cleaned_tweets.csv")
+X_all = df_all['cleaned_tweet']
+X_all_vect = vectorizer.transform(X_all)
+
+# Prédire la probabilité d’être véridique (classe 1)
+fiabilite = model.predict_proba(X_all_vect)[:, 1]  # classe 1 => "True"
+
+# Ajouter au DataFrame
+df_all['fiabilite (%)'] = (fiabilite * 100).round(2)
+
+# Sauvegarder le fichier avec les scores
+df_all.to_csv("tweets_with_score_fiability.csv", index=False)
+
+# Aperçu
+print(df_all[['cleaned_tweet', 'fiabilite (%)']].head())
+
+
+
+
 # Affichage combiné
 fig, axs = plt.subplots(1, 2, figsize=(14, 5))
 
@@ -61,3 +83,5 @@ axs[1].legend(loc="lower right")
 
 plt.tight_layout()
 plt.show()
+
+
