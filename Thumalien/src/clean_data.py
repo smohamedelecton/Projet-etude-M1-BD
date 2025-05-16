@@ -2,7 +2,7 @@ import pandas as pd
 import re
 
 # Charger le fichier CSV
-df_tweets = pd.read_csv("Truth_Seeker_Model_Dataset.csv")
+df_tweets = pd.read_csv("data/Truth_Seeker_Model_Dataset.csv")
 
 # Garder uniquement les colonnes pertinentes
 df_tweets = df_tweets[['tweet', 'BinaryNumTarget']]  # 'tweet' et 'BinaryNumTarget' pour l'entraînement
@@ -45,7 +45,7 @@ df_covid = df_tweets[df_tweets['tweet'].apply(lambda x: any(word in x for word i
 df_covid.reset_index(drop=True, inplace=True)
 
 # Enregistrer le DataFrame filtré dans un nouveau fichier CSV
-df_covid.to_csv("covid_filtered_tweets.csv", index=False)
+df_covid.to_csv("data/covid_filtered_tweets.csv", index=False)
 
 # Afficher combien de tweets liés au COVID-19 il y a
 print(f"Nombre de tweets liés au COVID-19 : {len(df_covid)}")
