@@ -1,8 +1,8 @@
 import pandas as pd
 
 #Charger les deux fichiers nettoyés et filtrés sur le COVID
-df1 = pd.read_csv("covid_filtered_cleaned_tweets.csv")  # Contient labels + texte nettoyé + 3_label_majority_answer
-df2 = pd.read_csv("covid_features_Cleaned.csv")   # Contient features classiques + tweet nettoyé
+df1 = pd.read_csv("data/covid_filtered_cleaned_tweets.csv")  # Contient labels + texte nettoyé + 3_label_majority_answer
+df2 = pd.read_csv("data/covid_features_Cleaned.csv")   # Contient features classiques + tweet nettoyé
 
 #Normaliser les tweets pour la jointure
 df1['tweet_clean'] = df1['tweet'].str.lower().str.strip()

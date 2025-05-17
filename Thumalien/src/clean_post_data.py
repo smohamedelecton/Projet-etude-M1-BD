@@ -2,7 +2,7 @@
 import pandas as pd
 
 # Charger le fichier CSV
-df = pd.read_csv('results_COVID-19.csv')
+df = pd.read_csv('data/results_COVID-19.csv')
 
 # Nettoyer le texte des posts
 df['text'] = df['text'].str.replace('\n', ' ').str.replace('\r', ' ').str.strip()
@@ -29,6 +29,6 @@ df['post_createdAt'] = pd.to_datetime(df['post_createdAt'], errors='coerce').dt.
 df.rename(columns={'post_createdAt': 'date'}, inplace=True)
 
 # Sauvegarder le DataFrame nettoyé dans un nouveau fichier CSV
-df.to_csv('results_COVID-19_filtered.csv', index=False)
+df.to_csv('data/results_COVID-19_filtered.csv', index=False)
 
 print("Fichier CSV nettoyé avec les informations de l'auteur sauvegardé sous 'results_COVID-19_cleaned_with_author.csv'")
