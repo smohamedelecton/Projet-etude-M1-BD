@@ -46,7 +46,7 @@ def classifier_categorie(row):
 chunks = []
 chunksize = 10000
 
-for i, chunk in enumerate(pd.read_csv("Features_For_Traditional_ML_Techniques.csv", usecols=cols_features, chunksize=chunksize)):
+for i, chunk in enumerate(pd.read_csv("data/Features_For_Traditional_ML_Techniques.csv", usecols=cols_features, chunksize=chunksize)):
     print(f"Traitement chunk {i+1}")
 
     chunk.dropna(subset=['tweet', 'BinaryNumTarget'], inplace=True)

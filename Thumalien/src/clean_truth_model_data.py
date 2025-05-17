@@ -43,7 +43,7 @@ chunks = []
 chunksize = 10000
 print("Nettoyage des tweets de Truth_Seeker_Model_Dataset.csv...")
 
-for i, chunk in enumerate(pd.read_csv("Truth_Seeker_Model_Dataset.csv", usecols=cols_to_keep, chunksize=chunksize)):
+for i, chunk in enumerate(pd.read_csv("data/Truth_Seeker_Model_Dataset.csv", usecols=cols_to_keep, chunksize=chunksize)):
     print(f"Chunk {i+1} en traitement...")
 
     # Nettoyer NA et doublons
