@@ -1,5 +1,6 @@
 import pandas as pd
 import joblib
+from fiability_score import fiability_scores  # Importer la fonction de calcul de score de fiabilité
 
 # Charger le modèle RF fusion entraîné
 model_path = "../../models/rf_classifier_fusion.pkl"
@@ -41,21 +42,27 @@ df_bluesky['predicted_category'] = pipeline.predict(X)
 # Calculer les probabilités pour chaque classe
 probas = pipeline.predict_proba(X)
 classes = pipeline.classes_
-
 df_probas = pd.DataFrame(probas, columns=classes)
 
-# Fonction pour formater les probabilités en string comme "Opinion personnelle : 40%, Fake news : 35%, Vérifié : 25%"
+# Ajouter les colonnes de proba (nécessaire pour fiability_scores)
+for cls in classes:
+    df_bluesky[f'proba_{cls}'] = df_probas[cls]
+
+# Appliquer le formatage lisible dans une nouvelle colonne
 def format_probas(row):
     return ", ".join([f"{cls} : {row[cls]*100:.0f}%" for cls in classes])
 
-# Appliquer le formatage dans une nouvelle colonne
 df_bluesky['classification(%)'] = df_probas.apply(format_probas, axis=1)
+
+# Appliquer la fonction de score de fiabilité 
+df_bluesky = fiability_scores(df_bluesky, classes)
 
 # Sauvegarder les résultats complets
 output_path = "../../outputs/bluesky_classifier_predictions.csv"
 df_bluesky.to_csv(output_path, index=False)
 
 print(f"Prédictions RF et probabilités appliquées et sauvegardées dans {output_path}")
+
 
 
 
