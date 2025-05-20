@@ -38,10 +38,24 @@ print(X.head())
 # Prédire avec le modèle RF
 df_bluesky['predicted_category'] = pipeline.predict(X)
 
-# Sauvegarder les résultats
+# Calculer les probabilités pour chaque classe
+probas = pipeline.predict_proba(X)
+classes = pipeline.classes_
+
+df_probas = pd.DataFrame(probas, columns=classes)
+
+# Fonction pour formater les probabilités en string comme "Opinion personnelle : 40%, Fake news : 35%, Vérifié : 25%"
+def format_probas(row):
+    return ", ".join([f"{cls} : {row[cls]*100:.0f}%" for cls in classes])
+
+# Appliquer le formatage dans une nouvelle colonne
+df_bluesky['classification(%)'] = df_probas.apply(format_probas, axis=1)
+
+# Sauvegarder les résultats complets
 output_path = "../../outputs/bluesky_classifier_predictions.csv"
 df_bluesky.to_csv(output_path, index=False)
 
-print(f"Prédictions RF appliquées et sauvegardées dans {output_path}")
+print(f"Prédictions RF et probabilités appliquées et sauvegardées dans {output_path}")
+
 
 
