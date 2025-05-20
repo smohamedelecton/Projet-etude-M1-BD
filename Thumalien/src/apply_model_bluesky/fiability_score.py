@@ -25,7 +25,7 @@ def fiability_scores(df, classes):
 
     df['fiability_score(%)'] = df['fiability_score(%)'] * 100
     df['fiability_score(%)'] = df['fiability_score(%)'].clip(0, 100)
-    df['fiability_score(%)'] = df['fiability_score(%)'].round(1).astype(str) + '%'
+    df['fiability_score(%)'] = 'Le score de fiabilite est ' + df['fiability_score(%)'].round(1).astype(str) + '%'
 
     # Nettoyer colonnes temporaires
     df.drop(['followers_norm', 'retweets_norm'], axis=1, inplace=True)
