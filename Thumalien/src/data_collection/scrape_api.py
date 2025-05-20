@@ -2,233 +2,110 @@ import requests
 import argparse
 import sys
 import csv
-
 from langdetect import detect, DetectorFactory
-DetectorFactory.seed = 0  # pour des résultats reproductibles
+
+DetectorFactory.seed = 0
 
 def is_english(text):
-    """
-    Retourne True si langdetect identifie 'text' comme de l'anglais.
-    """
     try:
         return detect(text) == 'en'
     except:
-        # En cas de texte trop court ou autre erreur de détection, on considère que ce n'est pas de l'anglais
         return False
 
-# Log in and obtain a JWT token 
 def login(username, password):
     login_url = "https://bsky.social/xrpc/com.atproto.server.createSession"
-    payload = {
-        "identifier": username,  # sans le "@"
-        "password": password
-    }
+    payload = {"identifier": username, "password": password}
     headers = {"Content-Type": "application/json"}
     
     response = requests.post(login_url, json=payload, headers=headers)
     if response.status_code != 200:
         print("Login error:", response.status_code, response.text)
         sys.exit(1)
-    session_data = response.json()
-    access_jwt = session_data.get("accessJwt")
-    if not access_jwt:
-        print("No access token received.")
-        sys.exit(1)
     print("Logged in successfully!")
-    return access_jwt
+    return response.json().get("accessJwt")
 
 def search_english_posts(jwt, keyword, desired_count=50):
-    """
-    Retourne `desired_count` posts (au maximum) strictement en français,
-    grâce à la pagination (paramètre 'cursor'), tant qu’il en existe.
-    """
-    search_url = "https://bsky.social/xrpc/app.bsky.feed.searchPosts"
+    url = "https://bsky.social/xrpc/app.bsky.feed.searchPosts"
     headers = {"Authorization": f"Bearer {jwt}"}
-    
-    all_english_posts = []
-    cursor = None  # Pour la pagination
-    
-    while len(all_english_posts) < desired_count:
-        # On récupère plus large (p. ex. 100) à chaque requête 
-        # pour maximiser nos chances de trouver 50 ou plus EN rapidement
-        params = {
-            "q": keyword,
-            "limit": 100,   # nombre de posts par page
-            "type": "post"
-        }
+    all_posts = []
+    cursor = None
+
+    while len(all_posts) < desired_count:
+        params = {"q": keyword, "limit": 100}
         if cursor:
             params["cursor"] = cursor
         
-        resp = requests.get(search_url, headers=headers, params=params)
+        resp = requests.get(url, headers=headers, params=params)
         if resp.status_code != 200:
             print("Search error:", resp.status_code, resp.text)
             break
-        
+
         data = resp.json()
-        if "posts" not in data or not data["posts"]:
-            # plus de résultats
-            break
-        
-        posts = data["posts"]
-        # Filtrer localement en français
+        posts = data.get("posts", [])
         for post in posts:
-            record = post.get("record", {})
-            text_content = record.get("text", "")
-            if is_english(text_content):
-                all_english_posts.append(post)
-                # on arrête si on a assez de posts
-                if len(all_english_posts) >= desired_count:
+            text = post.get("record", {}).get("text", "")
+            reply_count = post.get("replyCount", 0)
+            like_count = post.get("likeCount", 0)
+            repost_count = post.get("repostCount", 0)
+            quote_count = post.get("quoteCount", 0)
+
+            if is_english(text) and (reply_count > 0 or like_count > 0 or repost_count > 0 or quote_count > 0):
+                all_posts.append(post)
+                if len(all_posts) >= desired_count:
                     break
-        
-        # Vérifier s’il y a un curseur pour la page suivante
         cursor = data.get("cursor")
         if not cursor:
-            # plus de pages à explorer
             break
-    
-    print(f"Found {len(all_english_posts)} English posts (for the keyword '{keyword}').")
-    return all_english_posts[:desired_count]
 
-# Récupérer les reposts pour un poste
-def get_reposted_by(uri, jwt):
-    url = "https://bsky.social/xrpc/app.bsky.feed.getRepostedBy"
-    params = {"uri": uri}
-    headers = {"Authorization": f"Bearer {jwt}"}
-    response = requests.get(url, params=params, headers=headers)
-    if response.status_code != 200:
-        print(f"Error retrieving repost data for {uri}: {response.status_code} {response.text}")
-        return []
-    data = response.json()
-    return data.get("actors", [])
+    print(f"Found {len(all_posts)} English posts with interactions.")
+    return all_posts[:desired_count]
 
-# Récupérer les likes pour un poste
-def get_likes(uri, jwt):
-    url = "https://bsky.social/xrpc/app.bsky.feed.getLikes"
-    params = {"uri": uri}
-    headers = {"Authorization": f"Bearer {jwt}"}
-    response = requests.get(url, params=params, headers=headers)
-    if response.status_code != 200:
-        print(f"Error retrieving like data for {uri}: {response.status_code} {response.text}")
-        return []
-    data = response.json()
-    return data.get("actors", [])
-
-# Main script 
 def main():
-    # Mot-clé défini en dur
-    KEYWORD = "COVID-19"  # <--- Modifiez ici le mot que vous voulez chercher
-    DESIRED_COUNT = 50    # <--- Nombre de publications en anglais souhaité
-
-    parser = argparse.ArgumentParser(
-        description="Recherche des posts BlueSky en anglais pour un mot-clé fixe."
-    )
-    # On rend le mot de passe et le username paramétrables
-    parser.add_argument("--username", default="studentuser.bsky.social", help="BlueSky username (sans '@')")
-    parser.add_argument("--password", default="123456", help="BlueSky password")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--username", default="studentuser.bsky.social")
+    parser.add_argument("--password", default="123456")
+    parser.add_argument("--keyword", default="COVID")
+    parser.add_argument("--count", type=int, default=100)
     args = parser.parse_args()
-    
-    # Connexion : récupération du JWT
+
     jwt = login(args.username, args.password)
-    
-    # Recherche des posts en anglais (via pagination)
-    posts = search_english_posts(jwt, KEYWORD, DESIRED_COUNT)
-    if not posts:
-        print(f"Aucun post en anglais trouvé pour '{KEYWORD}'")
-        sys.exit(0)
-    
-    # Sauvegarde des posts dans un CSV
-    posts_csv = f"results_{KEYWORD}.csv"
-    post_fieldnames = [
-        "uri",
-        "cid",
-        "author_did",
-        "author_handle",
-        "author_displayName",
-        "author_avatar",
-        "post_createdAt",
-        "text",
-        "replyCount",
-        "repostCount",
-        "likeCount",
-        "quoteCount",
-        "indexedAt"
+    posts = search_english_posts(jwt, args.keyword, args.count)
+
+    filename = f"../../outputs/raw_bluesky_posts_{args.keyword}.csv"
+    fieldnames = [
+        "post_id", "author_handle", "author_displayName", "author_followersCount",
+        "author_followsCount", "author_postsCount", "author_listedCount",
+        "text", "replyCount", "repostCount", "quoteCount", "likeCount",
+        "createdAt"
     ]
-    
-    with open(posts_csv, "w", newline='', encoding="utf-8") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=post_fieldnames, quoting=csv.QUOTE_ALL)
+
+    with open(filename, "w", newline='', encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames, quoting=csv.QUOTE_ALL)
         writer.writeheader()
+
         for post in posts:
-            row = {}
-            row["uri"] = post.get("uri")
-            row["cid"] = post.get("cid")
-            
-            author = post.get("author", {})
-            row["author_did"] = author.get("did")
-            row["author_handle"] = author.get("handle")
-            row["author_displayName"] = author.get("displayName")
-            row["author_avatar"] = author.get("avatar")
-            
             record = post.get("record", {})
-            row["post_createdAt"] = record.get("createdAt")
-            
-            text_content = record.get("text", "")
-            row["text"] = text_content.replace("\n", " ").replace("\r", " ")
-            
-            row["replyCount"] = post.get("replyCount")
-            row["repostCount"] = post.get("repostCount")
-            row["likeCount"] = post.get("likeCount")
-            row["quoteCount"] = post.get("quoteCount")
-            row["indexedAt"] = post.get("indexedAt")
-            
+            author = post.get("author", {})
+            row = {
+                "post_id": post.get("uri", ""),
+                "author_handle": author.get("handle", ""),
+                "author_displayName": author.get("displayName", ""),
+                "author_followersCount": author.get("followersCount", 0),
+                "author_followsCount": author.get("followsCount", 0),
+                "author_postsCount": author.get("postsCount", 0),
+                "author_listedCount": author.get("listedCount", 0),
+                "text": record.get("text", "").replace("\n", " ").replace("\r", " "),
+                "replyCount": post.get("replyCount", 0),
+                "repostCount": post.get("repostCount", 0),
+                "quoteCount": post.get("quoteCount", 0),
+                "likeCount": post.get("likeCount", 0),
+                "createdAt": post.get("indexedAt", "")
+            }
             writer.writerow(row)
-    
-    print(f"{len(posts)} posts enregistrés dans {posts_csv}.")
-    
-    # Récupération & sauvegarde des reposts et likes pour chaque post
-    reposts_csv = f"reposts_{KEYWORD}.csv"
-    likes_csv = f"likes_{KEYWORD}.csv"
-    
-    reposts_fieldnames = ["post_uri", "actor_did", "actor_handle", "repost_time"]
-    likes_fieldnames = ["post_uri", "actor_did", "actor_handle", "like_time"]
-    
-    with open(reposts_csv, "w", newline='', encoding="utf-8") as rep_file, \
-         open(likes_csv, "w", newline='', encoding="utf-8") as like_file:
-        
-        rep_writer = csv.DictWriter(rep_file, fieldnames=reposts_fieldnames, quoting=csv.QUOTE_ALL)
-        like_writer = csv.DictWriter(like_file, fieldnames=likes_fieldnames, quoting=csv.QUOTE_ALL)
-        
-        rep_writer.writeheader()
-        like_writer.writeheader()
-        
-        for post in posts:
-            post_uri = post.get("uri")
-            if not post_uri:
-                continue
-            
-            # Reposts 
-            reposts = get_reposted_by(post_uri, jwt)
-            for actor in reposts:
-                rep_row = {
-                    "post_uri": post_uri,
-                    "actor_did": actor.get("did"),
-                    "actor_handle": actor.get("handle"),
-                    "repost_time": actor.get("indexedAt")
-                }
-                rep_writer.writerow(rep_row)
-            
-            # Likes 
-            likers = get_likes(post_uri, jwt)
-            for actor in likers:
-                like_row = {
-                    "post_uri": post_uri,
-                    "actor_did": actor.get("did"),
-                    "actor_handle": actor.get("handle"),
-                    "like_time": actor.get("indexedAt")
-                }
-                like_writer.writerow(like_row)
-    
-    print(f"Reposts enregistrés dans {reposts_csv}")
-    print(f"Likes enregistrés dans {likes_csv}")
+
+    print(f"Saved {len(posts)} posts to {filename}")
 
 if __name__ == "__main__":
     main()
+
+
