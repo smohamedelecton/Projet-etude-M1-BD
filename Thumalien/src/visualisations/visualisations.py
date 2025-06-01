@@ -1,0 +1,112 @@
+from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+# 1. Chargement des données
+BASE_DIR = Path(__file__).parents[2]
+csv_path = BASE_DIR / "outputs" / "bluesky_emotion_classifier_fakenews.csv"
+if not csv_path.exists():
+    raise FileNotFoundError(f"Fichier introuvable : {csv_path}")
+
+df = pd.read_csv(
+    csv_path,
+    sep=",",
+    engine="python",
+    on_bad_lines="skip"
+)
+
+# Créer dossier analysis_visualisations s'il n'existe pas
+visu_dir = BASE_DIR / "visualisation"/"analysis_visualisations"
+visu_dir.mkdir(exist_ok=True)
+
+# 2. Extraction des valeurs numériques
+df['fiability_score'] = df['fiability_score(%)'].str.extract(r'([\d\.]+)').astype(float)
+df['source_match']     = df['source_match_score(%)'].str.extract(r'([\d\.]+)').astype(float)
+df['proba_fake']       = df['proba_Fake news']
+
+# 3. Répartition des catégories
+counts     = df['predicted_category'].value_counts()
+cats       = counts.index.tolist()
+vals       = counts.values
+colors_bar = ['#66c2a5', '#fc8d62', '#8da0cb']
+
+plt.figure(figsize=(8,6))
+plt.bar(cats, vals, color=colors_bar)
+plt.title("Répartition des catégories de tweets", color='#333333')
+plt.xlabel("Catégorie")
+plt.ylabel("Nombre de tweets")
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+plt.savefig(visu_dir / "repartition_categories.png")
+plt.close()
+
+# 4. Boxplot du score de fiabilité par catégorie
+data = [df.loc[df['predicted_category']==c, 'fiability_score'] for c in cats]
+plt.figure(figsize=(8,6))
+plt.boxplot(
+    data,
+    patch_artist=True,
+    boxprops=dict(facecolor='#8da0cb', edgecolor='#4d4d4d'),
+    medianprops=dict(color='#e78ac3'),
+    whiskerprops=dict(color='#4d4d4d'),
+    capprops=dict(color='#4d4d4d')
+)
+plt.xticks(np.arange(1, len(cats)+1), cats, rotation=45, ha='right')
+plt.title("Score de fiabilité par catégorie", color='#333333')
+plt.ylabel("Score de fiabilité (%)")
+plt.tight_layout()
+plt.savefig(visu_dir / "boxplot_fiabilite_par_categorie.png")
+plt.close()
+
+# 5. Scatter fiabilité vs. correspondance sources fiables
+colors_scatter = {
+    'Fake news': '#e78ac3',
+    'Information vérifiée': '#66c2a5',
+    'Opinion personnelle': '#fc8d62'
+}
+plt.figure(figsize=(8,6))
+for cat, color in colors_scatter.items():
+    sub = df[df['predicted_category']==cat]
+    plt.scatter(
+        sub['source_match'],
+        sub['fiability_score'],
+        alpha=0.6,
+        label=cat,
+        color=color
+    )
+plt.title("Fiabilité vs. Correspondance sources fiables", color='#333333')
+plt.xlabel("Correspondance (%)")
+plt.ylabel("Score fiabilité (%)")
+plt.legend()
+plt.tight_layout()
+plt.savefig(visu_dir / "scatter_fiabilite_vs_correspondance.png")
+plt.close()
+
+# 6. Histogramme de la probabilité Fake news
+plt.figure(figsize=(8,6))
+plt.hist(df['proba_fake'], bins=20, color='#8da0cb', edgecolor='white')
+plt.title("Distribution de la probabilité Fake news", color='#333333')
+plt.xlabel("Proba Fake news")
+plt.ylabel("Nombre de tweets")
+plt.tight_layout()
+plt.savefig(visu_dir / "histogramme_proba_fake_news.png")
+plt.close()
+
+# 7. Heatmap de corrélation (Matplotlib pur)
+numeric = df[[
+    'followers_count','friends_count','replies','retweets',
+    'favourites','fiability_score','source_match','proba_fake'
+]].dropna()
+corr = numeric.corr()
+
+plt.figure(figsize=(8,6))
+im = plt.imshow(corr, cmap='viridis', vmin=-1, vmax=1)
+plt.colorbar(im, fraction=0.046, pad=0.04)
+ticks = np.arange(len(corr.columns))
+plt.xticks(ticks, corr.columns, rotation=45, ha='right')
+plt.yticks(ticks, corr.columns)
+plt.title("Matrice de corrélation", color='#333333')
+plt.tight_layout()
+plt.savefig(visu_dir / "heatmap_correlation.png")
+plt.close()
