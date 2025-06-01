@@ -1,0 +1,606 @@
+Tweet n°1 :
+• Fiabilité globale : 5.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 20.1%
+
+----------------------------------------
+Tweet n°2 :
+• Fiabilité globale : 19.1%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 15.7%
+
+----------------------------------------
+Tweet n°3 :
+• Fiabilité globale : 7.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 13.0%
+
+----------------------------------------
+Tweet n°4 :
+• Fiabilité globale : 4.4%
+• Catégorie        : Information vérifiée
+• Correspondance avec sources fiables : 18.7%
+
+----------------------------------------
+Tweet n°5 :
+• Fiabilité globale : 6.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 23.3%
+
+----------------------------------------
+Tweet n°6 :
+• Fiabilité globale : 4.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 16.9%
+
+----------------------------------------
+Tweet n°7 :
+• Fiabilité globale : 3.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 12.2%
+
+----------------------------------------
+Tweet n°8 :
+• Fiabilité globale : 12.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.1%
+
+----------------------------------------
+Tweet n°9 :
+• Fiabilité globale : 2.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 17.3%
+
+----------------------------------------
+Tweet n°10 :
+• Fiabilité globale : 4.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 10.3%
+
+----------------------------------------
+Tweet n°11 :
+• Fiabilité globale : 9.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 9.7%
+
+----------------------------------------
+Tweet n°12 :
+• Fiabilité globale : 11.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 22.4%
+
+----------------------------------------
+Tweet n°13 :
+• Fiabilité globale : 7.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 16.0%
+
+----------------------------------------
+Tweet n°14 :
+• Fiabilité globale : 5.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 10.1%
+
+----------------------------------------
+Tweet n°15 :
+• Fiabilité globale : 3.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 10.1%
+
+----------------------------------------
+Tweet n°16 :
+• Fiabilité globale : 12.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 16.7%
+
+----------------------------------------
+Tweet n°17 :
+• Fiabilité globale : 11.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 10.5%
+
+----------------------------------------
+Tweet n°18 :
+• Fiabilité globale : 4.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 16.6%
+
+----------------------------------------
+Tweet n°19 :
+• Fiabilité globale : 4.6%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 20.7%
+
+----------------------------------------
+Tweet n°20 :
+• Fiabilité globale : 4.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 13.3%
+
+----------------------------------------
+Tweet n°21 :
+• Fiabilité globale : 2.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 10.2%
+
+----------------------------------------
+Tweet n°22 :
+• Fiabilité globale : 4.1%
+• Catégorie        : Information vérifiée
+• Correspondance avec sources fiables : 15.0%
+
+----------------------------------------
+Tweet n°23 :
+• Fiabilité globale : 18.4%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 16.0%
+
+----------------------------------------
+Tweet n°24 :
+• Fiabilité globale : 3.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 20.0%
+
+----------------------------------------
+Tweet n°25 :
+• Fiabilité globale : 6.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 19.1%
+
+----------------------------------------
+Tweet n°26 :
+• Fiabilité globale : 5.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.4%
+
+----------------------------------------
+Tweet n°27 :
+• Fiabilité globale : 5.0%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 18.2%
+
+----------------------------------------
+Tweet n°28 :
+• Fiabilité globale : 5.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 16.6%
+
+----------------------------------------
+Tweet n°29 :
+• Fiabilité globale : 5.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 21.8%
+
+----------------------------------------
+Tweet n°30 :
+• Fiabilité globale : 6.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.1%
+
+----------------------------------------
+Tweet n°31 :
+• Fiabilité globale : 4.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.1%
+
+----------------------------------------
+Tweet n°32 :
+• Fiabilité globale : 8.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 11.9%
+
+----------------------------------------
+Tweet n°33 :
+• Fiabilité globale : 3.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 17.7%
+
+----------------------------------------
+Tweet n°34 :
+• Fiabilité globale : 5.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 11.1%
+
+----------------------------------------
+Tweet n°35 :
+• Fiabilité globale : 5.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.4%
+
+----------------------------------------
+Tweet n°36 :
+• Fiabilité globale : 4.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.6%
+
+----------------------------------------
+Tweet n°37 :
+• Fiabilité globale : 10.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.4%
+
+----------------------------------------
+Tweet n°38 :
+• Fiabilité globale : 7.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 17.9%
+
+----------------------------------------
+Tweet n°39 :
+• Fiabilité globale : 4.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.6%
+
+----------------------------------------
+Tweet n°40 :
+• Fiabilité globale : 6.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.7%
+
+----------------------------------------
+Tweet n°41 :
+• Fiabilité globale : 3.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.8%
+
+----------------------------------------
+Tweet n°42 :
+• Fiabilité globale : 6.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 11.4%
+
+----------------------------------------
+Tweet n°43 :
+• Fiabilité globale : 1.6%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 18.3%
+
+----------------------------------------
+Tweet n°44 :
+• Fiabilité globale : 5.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 20.1%
+
+----------------------------------------
+Tweet n°45 :
+• Fiabilité globale : 1.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 5.3%
+
+----------------------------------------
+Tweet n°46 :
+• Fiabilité globale : 3.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 29.3%
+
+----------------------------------------
+Tweet n°47 :
+• Fiabilité globale : 4.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 22.0%
+
+----------------------------------------
+Tweet n°48 :
+• Fiabilité globale : 6.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 13.1%
+
+----------------------------------------
+Tweet n°49 :
+• Fiabilité globale : 4.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.0%
+
+----------------------------------------
+Tweet n°50 :
+• Fiabilité globale : 5.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.9%
+
+----------------------------------------
+Tweet n°51 :
+• Fiabilité globale : 5.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.2%
+
+----------------------------------------
+Tweet n°52 :
+• Fiabilité globale : 6.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 22.3%
+
+----------------------------------------
+Tweet n°53 :
+• Fiabilité globale : 5.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.8%
+
+----------------------------------------
+Tweet n°54 :
+• Fiabilité globale : 6.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 12.9%
+
+----------------------------------------
+Tweet n°55 :
+• Fiabilité globale : 7.6%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 31.2%
+
+----------------------------------------
+Tweet n°56 :
+• Fiabilité globale : 4.6%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 17.5%
+
+----------------------------------------
+Tweet n°57 :
+• Fiabilité globale : 4.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 11.2%
+
+----------------------------------------
+Tweet n°58 :
+• Fiabilité globale : 13.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.3%
+
+----------------------------------------
+Tweet n°59 :
+• Fiabilité globale : 4.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 23.2%
+
+----------------------------------------
+Tweet n°60 :
+• Fiabilité globale : 20.7%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 18.5%
+
+----------------------------------------
+Tweet n°61 :
+• Fiabilité globale : 6.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 12.1%
+
+----------------------------------------
+Tweet n°62 :
+• Fiabilité globale : 3.4%
+• Catégorie        : Information vérifiée
+• Correspondance avec sources fiables : 24.9%
+
+----------------------------------------
+Tweet n°63 :
+• Fiabilité globale : 18.9%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 13.3%
+
+----------------------------------------
+Tweet n°64 :
+• Fiabilité globale : 10.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 19.8%
+
+----------------------------------------
+Tweet n°65 :
+• Fiabilité globale : 3.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 20.1%
+
+----------------------------------------
+Tweet n°66 :
+• Fiabilité globale : 17.6%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 24.7%
+
+----------------------------------------
+Tweet n°67 :
+• Fiabilité globale : 10.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.7%
+
+----------------------------------------
+Tweet n°68 :
+• Fiabilité globale : 3.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 16.6%
+
+----------------------------------------
+Tweet n°69 :
+• Fiabilité globale : 19.4%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 24.6%
+
+----------------------------------------
+Tweet n°70 :
+• Fiabilité globale : 5.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 11.9%
+
+----------------------------------------
+Tweet n°71 :
+• Fiabilité globale : 5.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 22.6%
+
+----------------------------------------
+Tweet n°72 :
+• Fiabilité globale : 4.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 9.7%
+
+----------------------------------------
+Tweet n°73 :
+• Fiabilité globale : 13.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 23.4%
+
+----------------------------------------
+Tweet n°74 :
+• Fiabilité globale : 4.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 24.0%
+
+----------------------------------------
+Tweet n°75 :
+• Fiabilité globale : 3.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 17.0%
+
+----------------------------------------
+Tweet n°76 :
+• Fiabilité globale : 2.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.6%
+
+----------------------------------------
+Tweet n°77 :
+• Fiabilité globale : 19.2%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 10.3%
+
+----------------------------------------
+Tweet n°78 :
+• Fiabilité globale : 24.9%
+• Catégorie        : Opinion personnelle
+• Correspondance avec sources fiables : 35.7%
+
+----------------------------------------
+Tweet n°79 :
+• Fiabilité globale : 7.0%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 21.3%
+
+----------------------------------------
+Tweet n°80 :
+• Fiabilité globale : 3.7%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 19.5%
+
+----------------------------------------
+Tweet n°81 :
+• Fiabilité globale : 6.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.5%
+
+----------------------------------------
+Tweet n°82 :
+• Fiabilité globale : 5.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 11.8%
+
+----------------------------------------
+Tweet n°83 :
+• Fiabilité globale : 3.6%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 26.3%
+
+----------------------------------------
+Tweet n°84 :
+• Fiabilité globale : 4.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 11.9%
+
+----------------------------------------
+Tweet n°85 :
+• Fiabilité globale : 2.9%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 13.2%
+
+----------------------------------------
+Tweet n°86 :
+• Fiabilité globale : 8.1%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 33.0%
+
+----------------------------------------
+Tweet n°87 :
+• Fiabilité globale : 5.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 16.9%
+
+----------------------------------------
+Tweet n°88 :
+• Fiabilité globale : 4.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 13.4%
+
+----------------------------------------
+Tweet n°89 :
+• Fiabilité globale : 6.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 23.9%
+
+----------------------------------------
+Tweet n°90 :
+• Fiabilité globale : 6.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 40.7%
+
+----------------------------------------
+Tweet n°91 :
+• Fiabilité globale : 7.0%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 17.0%
+
+----------------------------------------
+Tweet n°92 :
+• Fiabilité globale : 5.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 10.5%
+
+----------------------------------------
+Tweet n°93 :
+• Fiabilité globale : 2.2%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 17.8%
+
+----------------------------------------
+Tweet n°94 :
+• Fiabilité globale : 5.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.6%
+
+----------------------------------------
+Tweet n°95 :
+• Fiabilité globale : 5.8%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 13.7%
+
+----------------------------------------
+Tweet n°96 :
+• Fiabilité globale : 4.5%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 25.5%
+
+----------------------------------------
+Tweet n°97 :
+• Fiabilité globale : 3.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 14.1%
+
+----------------------------------------
+Tweet n°98 :
+• Fiabilité globale : 4.3%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 18.7%
+
+----------------------------------------
+Tweet n°99 :
+• Fiabilité globale : 2.0%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 15.5%
+
+----------------------------------------
+Tweet n°100 :
+• Fiabilité globale : 4.4%
+• Catégorie        : Fake news
+• Correspondance avec sources fiables : 12.8%
+
+----------------------------------------
+Tweet n°101 :
+• Fiabilité globale : N/A
+• Catégorie        : nan
+• Correspondance avec sources fiables : N/A
+
+----------------------------------------
