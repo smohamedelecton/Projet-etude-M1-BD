@@ -110,3 +110,29 @@ plt.title("Matrice de corrélation", color='#333333')
 plt.tight_layout()
 plt.savefig(visu_dir / "heatmap_correlation.png")
 plt.close()
+
+# 8. Histogramme des scores de suspicion (accounts)
+if 'score_suspect' in df.columns:
+    plt.figure(figsize=(8,6))
+    plt.hist(df['score_suspect'], bins=10, color='#e78ac3', edgecolor='black')
+    plt.title("Répartition des scores de suspicion des comptes", color='#333333')
+    plt.xlabel("Score de suspicion")
+    plt.ylabel("Nombre de comptes")
+    plt.tight_layout()
+    plt.savefig(visu_dir / "histogramme_score_suspect_comptes.png")
+    plt.close()
+    
+# 8. Histogramme du score d’interactions suspectes
+if 'interaction_suspect(%)' in df.columns:
+    df['interaction_suspect'] = df['interaction_suspect(%)'].str.replace('%', '').astype(float)
+
+    plt.figure(figsize=(8,6))
+    plt.hist(df['interaction_suspect'], bins=20, color='#fc8d62', edgecolor='white')
+    plt.title("Distribution des scores d'interactions suspectes", color='#333333')
+    plt.xlabel("Score d'interaction suspecte (%)")
+    plt.ylabel("Nombre de comptes")
+    plt.tight_layout()
+    plt.savefig(visu_dir / "histogramme_interaction_suspecte.png")
+    plt.close()
+
+
