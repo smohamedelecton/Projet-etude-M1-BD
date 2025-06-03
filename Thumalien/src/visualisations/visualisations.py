@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
+import re
 
 # 1. Chargement des données
 BASE_DIR = Path(__file__).parents[2]
@@ -121,7 +122,7 @@ if 'score_suspect' in df.columns:
     plt.tight_layout()
     plt.savefig(visu_dir / "histogramme_score_suspect_comptes.png")
     plt.close()
-    
+
 # 8. Histogramme du score d’interactions suspectes
 if 'interaction_suspect(%)' in df.columns:
     df['interaction_suspect'] = df['interaction_suspect(%)'].str.replace('%', '').astype(float)
@@ -134,5 +135,40 @@ if 'interaction_suspect(%)' in df.columns:
     plt.tight_layout()
     plt.savefig(visu_dir / "histogramme_interaction_suspecte.png")
     plt.close()
+
+    # 9. Heatmap croisée : émotion principale vs catégorie prédite
+# Fonction pour extraire l’émotion dominante
+def extract_main_emotion(analysis):
+    if isinstance(analysis, str) and not analysis.startswith("Erreur"):
+        emotions = re.findall(r'([\w\s]+) : ([\d\.]+)%', analysis)
+        if emotions:
+            # Trier par score décroissant
+            emotions = sorted(emotions, key=lambda x: float(x[1]), reverse=True)
+            return emotions[0][0].strip()
+    return "Inconnu"
+
+# Appliquer la fonction à la colonne
+df['main_emotion'] = df['emotion_analysis'].apply(extract_main_emotion)
+
+# Construire un tableau croisé (catégorie prédite × émotion dominante)
+cross_tab = pd.crosstab(df['predicted_category'], df['main_emotion'], normalize='index') * 100
+
+# Heatmap
+plt.figure(figsize=(10, 6))
+plt.imshow(cross_tab, cmap='YlGnBu', aspect='auto')
+plt.colorbar(label='Proportion (%)')
+
+# Axes
+plt.xticks(np.arange(len(cross_tab.columns)), cross_tab.columns, rotation=45, ha='right')
+plt.yticks(np.arange(len(cross_tab.index)), cross_tab.index)
+plt.title("Émotions dominantes par catégorie de tweet", color='#333333')
+plt.xlabel("Émotion dominante")
+plt.ylabel("Catégorie prédite")
+plt.tight_layout()
+
+# Sauvegarde
+plt.savefig(visu_dir / "heatmap_emotion_vs_categorie.png", dpi=300)
+plt.close()
+
 
 
