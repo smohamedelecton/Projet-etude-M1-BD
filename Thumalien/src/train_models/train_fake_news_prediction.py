@@ -42,7 +42,7 @@ pipeline.fit(X_train, y_train)
 
 # Sauvegarde du modèle
 os.makedirs("../../models", exist_ok=True)
-joblib.dump(pipeline, "../models/logreg_fakeNews.pkl")
+joblib.dump(pipeline, "../../models/logreg_fakeNews.pkl")
 print("Modèle sauvegardé dans ../models/logreg_fakeNews.pkl")
 
 # Prédictions
