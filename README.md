@@ -37,7 +37,7 @@ Il combine des techniques de NLP, de classification supervisée et d’analyse d
 
 ## Installation
 
-- git clone https://github.com/ton-utilisateur/nom-du-projet.git
+- git clone https://github.com/smohamedelecton/Projet-etude-M1-BD.git
 - cd nom-du-projet
 - pip install -r requirements.txt
 
