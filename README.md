@@ -24,22 +24,22 @@ Il combine des techniques de NLP, de classification supervisée et d’analyse d
 
 ## Structure du projet
 
-.
-├── data_collection/
-├── clean_data/
-├── train_models/
-├── apply_model_bluesky/
-├── analysis/
-├── visualisations/
-├── database/
-├── main_pipeline.py
-└── README.md
+- .
+- ├── data_collection/
+- ├── clean_data/
+- ├── train_models/
+- ├── apply_model_bluesky/
+- ├── analysis/
+- ├── visualisations/
+- ├── database/
+- ├── main_pipeline.py
+- └── README.md
 
 ## Installation
 
-git clone https://github.com/ton-utilisateur/nom-du-projet.git
-cd nom-du-projet
-pip install -r requirements.txt
+- git clone https://github.com/ton-utilisateur/nom-du-projet.git
+- cd nom-du-projet
+- pip install -r requirements.txt
 
 ## Exécution du pipeline
 
