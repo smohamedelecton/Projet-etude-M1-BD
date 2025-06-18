@@ -20,7 +20,7 @@ df = df[['cleaned_tweet', 'category'] + [
     'followers_count', 'friends_count', 'statuses_count', 'listed_count',
     'mentions', 'quotes', 'replies', 'retweets', 'favourites'
 ]].dropna(subset=['cleaned_tweet', 'category'])
-# ✅ Fusionner les classes faibles
+# Fusionner les classes faibles
 df['category'] = df['category'].replace({'Satire': 'Opinion personnelle'})
 # Définir les features texte et numériques
 features_text = 'cleaned_tweet'

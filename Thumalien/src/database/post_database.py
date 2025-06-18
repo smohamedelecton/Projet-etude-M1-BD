@@ -8,7 +8,7 @@ from sqlalchemy.orm import sessionmaker
 from datetime import datetime
 
 # 1. Chaîne de connexion PostgreSQL (ajustez si nécessaire)
-DATABASE_URL = "postgresql://postgres:28sUp11ViN25cI01@localhost:5432/thumalien_bd"
+DATABASE_URL = "postgresql://postgres:password@localhost:5432/database_name"
 
 # 2. Créer l'objet engine SQLAlchemy
 engine = create_engine(DATABASE_URL)
