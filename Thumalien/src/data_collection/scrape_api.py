@@ -2,6 +2,7 @@ import requests
 import argparse
 import sys
 import csv
+import os  # permet de lire les variables d'environnement
 from langdetect import detect, DetectorFactory
 
 DetectorFactory.seed = 0
@@ -62,11 +63,17 @@ def search_english_posts(jwt, keyword, desired_count=50):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--username", default="studentuser.bsky.social")
-    parser.add_argument("--password", default="123456")
+    # Identifiants lus dans les variables d'environnement (jamais écrits dans le code)
+    parser.add_argument("--username", default=os.getenv("BSKY_USERNAME"))
+    parser.add_argument("--password", default=os.getenv("BSKY_PASSWORD"))
     parser.add_argument("--keyword", default="COVID")
     parser.add_argument("--count", type=int, default=100)
     args = parser.parse_args()
+
+    # Arrête le script si l'identifiant ou le mot de passe n'est pas défini
+    if not args.username or not args.password:
+        print("Identifiants manquants : définissez BSKY_USERNAME et BSKY_PASSWORD")
+        sys.exit(1)
 
     jwt = login(args.username, args.password)
     posts = search_english_posts(jwt, args.keyword, args.count)
